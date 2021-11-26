@@ -87,7 +87,7 @@ class Something extends SequentialEventHandler {
 }
 ```
 
-Here, the 'sleep' would actually be an event that 
+Here, the 'sleep' would NOT squat on the event pump thread - this whole thing would be processed in its own thread.
 
 
 
