@@ -27,14 +27,14 @@ which would likely take an absurd amount of memory.
 
 ### Pulls View
 
-#### In progress - unfortunately, need reliable pull start detection without relying on Cactbot
+#### Mostly Done - unfortunately, need reliable pull start detection without relying on Cactbot, which mostly works, but isn't perfect.
 
 I'd like to make a view that shows all pulls and such, similar to what you'd see on FFLogs.
 
 
 ### UI Icons
 
-#### In progress - implemented for jobs
+#### Mostly Done
 
 All of the tables and such could have icons, bars, etc. So for example, the combatants view could have job icons and
 proper HP/MP bars. The events view could show icons for abilities/buffs and job icons. When I get around to making a
@@ -47,7 +47,7 @@ Speaking of which, I need a normal right click menu so you can copy things from 
 
 ### In-Game Overlay
 
-#### In progress - basic example working
+#### In progress - DoT tracker done, CD tracker needs data.
 
 Not sure what the best implementation would be. Could either go for web-based (i.e. someone else would be doing the
 actual work) or some kind of transparent window.
