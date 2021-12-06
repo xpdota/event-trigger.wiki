@@ -95,3 +95,8 @@ Here, the 'sleep' would NOT squat on the event pump thread - this whole thing wo
 
 Since this can be run remotely, you could have a 9th man watching the raid, or even making triggers in real-time, and
 setting them up without the players needing to touch anything.
+
+
+### Target/Focus Target Support
+
+OverlayPlugin supports this, shouldn't be hard.
