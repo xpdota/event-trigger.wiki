@@ -6,4 +6,4 @@ For information about how it works, see [[How it Works|how-it-works]].
 
 For developer info, visit [[Development|development]].
 
-To see the 'why' I made this, based on what I feel is lacking in current tools, visit [[Why?|]].
+To see the 'why' I made this, based on what I feel is lacking in current tools, visit [[Why?|why-i-made-this]].
