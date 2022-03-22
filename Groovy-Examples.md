@@ -28,3 +28,23 @@ rawEventStorage.getEvents()
 ```groovy
 propertiesFilePersistenceProvider.@properties
 ```
+
+## Retrieve Easy Triggers That Failed To Load
+
+If you have switched branches and some of your Easy Triggers are gone, it may simply be that they are not compatible with the version you switched to.
+
+To retrieve them, do this:
+```groovy
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+failed = propertiesFilePersistenceProvider.get("easy-triggers.failed-triggers", String, null)
+list = new ObjectMapper().readValue(failed, new TypeReference<List<String>>() {})
+return list.toString()
+```
+
+You can then copy and paste the output into the "Import Triggers" window. If there is still an error, you may need to remove some of them from the resulting list.
+
+Finally, you can clear out the failed trigger storage by doing `propertiesFilePersistenceProvider.delete("easy-triggers.failed-triggers")`.
