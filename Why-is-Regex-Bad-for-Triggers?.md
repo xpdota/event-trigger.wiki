@@ -31,7 +31,7 @@ This is a bit more readable, since the important information is all pulled into 
 
 But wait, if we're no longer using the regex for conditions, but merely parsing, and every single 20-line has the same format, why are we even asking the user for a regex to begin with? Why not just give the user a list of pre-canned regices, with all the fields captured? There are only so many ACT events, right?
 
-Right! The [Cactbot log guide](https://github.com/quisquous/cactbot/blob/main/docs/LogGuide.md#network-log-lines) has exactly that - a pre-canned regex that you can use for any event. Cactbot itself *almost* does that - it still builds a conditionalized regex internally from easy-to-read conditions:
+Right! The [Cactbot log guide](https://github.com/quisquous/cactbot/blob/main/docs/LogGuide.md#network-log-lines) has exactly that - a collection of pre-canned regices for all of the relevant event types. Cactbot itself *almost* does that - it still builds a regex internally with the conditions built in, but you don't manually write it. Instead, it provides some helpers for building them out of human readable parameters:
 ```typescript
  {
       id: 'P4S Heart Stake',
@@ -44,7 +44,7 @@ Right! The [Cactbot log guide](https://github.com/quisquous/cactbot/blob/main/do
 ```
 
 Don't get me wrong - that's still a hell of a lot better than writing a regex manually. 
-But...why not take it a step further? Cactbot has a [mapping of all line types and their fields](https://github.com/quisquous/cactbot/blob/main/resources/netlog_defs.ts). So why not just use a simple string split on the `|` character, map it up to fields, and then return a rich object with said fields?
+But...why not take it a step further? Cactbot has a [mapping of all line types and their fields](https://github.com/quisquous/cactbot/blob/main/resources/netlog_defs.ts). So why not just use a simple string split on the `|` character, map it up to fields, and then return a rich object with said fields? What value is regex *really* providing here?
 
 Well, that's exactly what Triggevent does. It can do this for both triggers and overlays written in the codebase, as well as "Easy Triggers". The equivalent "Heart Stake" trigger looks like this, and even incorporates the NPC ID (which is stable, unlike the entity ID) to avoid any issues with fake/dummy actors:
 ![image](https://user-images.githubusercontent.com/14287379/160952126-18332cd1-4b50-4c5d-9f90-87e66c647055.png)
