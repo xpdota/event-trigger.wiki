@@ -43,7 +43,8 @@ Right! The [Cactbot log guide](https://github.com/quisquous/cactbot/blob/main/do
     },
 ```
 
-Don't get me wrong - that's still a hell of a lot better than writing a regex manually. 
+Don't get me wrong - that's still a hell of a lot better than writing a regex manually. It also takes the very important additional step of not requiring the user to actually *know* the log line format at all!
+
 But...why not take it a step further? Cactbot has a [mapping of all line types and their fields](https://github.com/quisquous/cactbot/blob/main/resources/netlog_defs.ts). So why not just use a simple string split on the `|` character, map it up to fields, and then return a rich object with said fields? What value is regex *really* providing here?
 
 Well, that's exactly what Triggevent does. It can do this for both triggers and overlays written in the codebase, as well as "Easy Triggers". The equivalent "Heart Stake" trigger looks like this, and even incorporates the NPC ID (which is stable, unlike the entity ID) to avoid any issues with fake/dummy actors:
@@ -76,3 +77,10 @@ public void deathsToll(EventContext context, BuffApplied buff) {
 }
 ```
 
+This has several other benefits as well. For example, because you are given objects representing the source and the target of an ability, you can query things like the NPC ID that would normally come from a completely different line, because TE tracks such data internally and incorporates it into the data passed to the trigger. Same with player jobs and such. Furthermore, you avoid several pitfalls, like hex/dec conversion or worrying about leading zeroes on numbers.
+
+In addition, it also means that if the log format changes, it can be updated in one place, rather than every trigger needing to incorporate changes. Because important bits of data can change at the whim of either Ravahn or SE, it's important to be able to update log parsing code quickly. Whereas, with something like Triggernometry, someone may have to painstakingly fix every regex in their triggers.
+
+Lastly, it provides one more striking advantage - by having a layer of separation between triggers and the ACT log line format, by way of these event objects, you can test certain types of triggers (such as ability casts and buffs) using an FFLogs report. 
+
+Remember - the log line merely *represents* something that happened in game. It is no more than an implementation detail of the FFXIV ACT plugin. 
