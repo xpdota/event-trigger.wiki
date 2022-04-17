@@ -17,7 +17,7 @@ That's fine!
 
 ## I Know a Lot
 
-* Check out the "Projects" tab
+* Check out the ["Projects" tab](https://github.com/xpdota/event-trigger/projects/1) - lots of stuff to do
 
 ## I Know How to Make Dalamud Plugins
 
