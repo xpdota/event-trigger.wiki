@@ -193,8 +193,15 @@ There are two ways you can do this:
 1. Fork the project and edit to your heart's content (quick and dirty)
 2. Fork the project, create a new module, add it to the dependencies in the Launcher module
 
+Either way, install IntelliJ (the free version is more than fine for this), and open the project. Make sure it builds (try running `launcher/src/main/java/gg/xp/xivsupport/gui/GuiLaunch`).
+
+## How to Distribute Code Triggers to your Raid Team
+
+(TODO: elaborate on this)
+
+Edit the `publish_notselfhosted.yml` workflow (`.github/workflows`) - uncomment the "push:" near the top. Then, comment out the "push" line in `publish.yml`
+
 Then, simply set up your Github actions exactly like this project, and have your users point to your version instead of mine (Advanced > Updates):
 
 ![image](https://user-images.githubusercontent.com/14287379/169921015-a6013c7c-b916-42ed-a71d-b5f25c45fc3d.png)
 
-You'll likely need to edit the workflows (`.github/workflows`) to NOT require the self-hosted runner. 
