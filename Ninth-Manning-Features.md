@@ -205,3 +205,4 @@ Then, simply have your users point to your version instead of mine (Advanced > U
 
 ![image](https://user-images.githubusercontent.com/14287379/169921015-a6013c7c-b916-42ed-a71d-b5f25c45fc3d.png)
 
+Assuming you kept the name 'event-trigger', change the URL to `https://github.com/your_user_name/event-trigger/raw/gh-pages/%s/v2/%s`. (The actual release is set to use the github.io link, but this has a ~10 minute delay after pushing an update before it goes live - not recommended for 9th manning).
