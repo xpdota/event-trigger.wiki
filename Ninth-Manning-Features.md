@@ -197,11 +197,11 @@ Either way, install IntelliJ (the free version is more than fine for this), and 
 
 ## How to Distribute Code Triggers to your Raid Team
 
-(TODO: elaborate on this)
+The easiest way is to just copy the entire build system.
 
-Edit the `publish_notselfhosted.yml` workflow (`.github/workflows`) - uncomment the "push:" near the top. Then, comment out the "push" line in `publish.yml`
+Edit the `publish_notselfhosted.yml` workflow (`.github/workflows`) - uncomment the "push:" near the top. Then, comment out the "push" line in `publish.yml`. This will cause your fork to be built every time you push to a branch. You may need to check your security settings to make sure the necessary actions are allowed.
 
-Then, simply set up your Github actions exactly like this project, and have your users point to your version instead of mine (Advanced > Updates):
+Then, simply have your users point to your version instead of mine (Advanced > Updates):
 
 ![image](https://user-images.githubusercontent.com/14287379/169921015-a6013c7c-b916-42ed-a71d-b5f25c45fc3d.png)
 
