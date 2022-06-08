@@ -1,4 +1,4 @@
-This has moved: see [here](https://triggevent.io/pages/The-Problems-with-Existing-Solutions/)
+# This has moved: see [here](https://triggevent.io/pages/The-Problems-with-Existing-Solutions/)
 
 The current solutions each have advantages and disadvantages.
 
