@@ -1,3 +1,5 @@
+THIS HAS MOVED: SEE [HERE](https://triggevent.io/pages/Titan-Jail/)
+
 Note: These instructions are also available in the app itself
 
 # Automarkers for Titan Gaols/Jails
