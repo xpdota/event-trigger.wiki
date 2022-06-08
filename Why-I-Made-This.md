@@ -1,3 +1,5 @@
+This has moved: see [here](https://triggevent.io/pages/The-Problems-with-Existing-Solutions/)
+
 The current solutions each have advantages and disadvantages.
 
 Triggernometry makes it very easy to whip up quick triggers. However, where it falls flat is making triggers that are
