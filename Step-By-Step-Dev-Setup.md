@@ -16,8 +16,8 @@ This is a step-by-step guide for setting yourself up for development from 100% s
 8. Click "Trust Project" unless you don't trust me.
 9. In the top right toolbar, there will be a dropdown with some pre-configured launch options. Try selecting "GuiLaunch" from the list, then click the play button next to it. 
 10. You should get a warning that "The SDK is not specified for modules" with a link to "Configure...". Click the link.
-11. In the "SDK" dropdown, select Add SDK > Download JDK... and choose Version 11, Vendor Azul Zulu Community.
-12. Select "11" as the language level.
+11. In the "SDK" dropdown, select Add SDK > Download JDK... and choose Version 17, Vendor Azul Zulu Community.
+12. Select "17" as the language level.
 13. Click OK.
 14. If you are asked about shared indexes, select "always download".
 14. When the download and indexing is complete, the play button should now correctly launch the GUI. If the play button is not enabled, click the hammer button to the left. If that still doesn't work, restart IntelliJ.
