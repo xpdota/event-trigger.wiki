@@ -12,6 +12,10 @@
 
 5. If everything is connected, you should see a checkmark in "Connected to ACT WS" on the front page of the application. The "Test TTS" button on the front page should make ACT say something, and you should see correct information for player/party/combatants.
 
+### Start Automatically with ACT
+
+There is a file in the installation directory called `Triggevent_Stub.dll`. You can add this to ACT as a plugin (leave it in the folder with the rest of the Triggevent files - do not move it to your ACT plugins directory). Click "Browse" in the ACT Plugins Tab, locate the file, and then hit Add/Enable.
+
 ## Setup
 
 First, head on over to the Plugin Settings tab. Here, you can configure the built-in plugins, as well as any third party plugins you have added.
