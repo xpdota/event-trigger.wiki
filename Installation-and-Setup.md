@@ -4,7 +4,7 @@
 
 2. Extract it somewhere.
 
-3. Make sure ACT is running, OverlayPlugin is installed, and OverlayPluginWSServer is running:
+3. Make sure ACT is running, you have the FFXIV parsing plugin and OverlayPlugin installed, and OverlayPluginWSServer is running:
 
 ![](https://i.imgur.com/PUbNMJW.png)
 
