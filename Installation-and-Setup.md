@@ -1,5 +1,7 @@
 ## Installation
 
+These instructions are for Windows. If you are using Linux, read [this](https://triggevent.io/pages/Linux-support/) instead, then skip to the next section.
+
 1. Go to the [releases page](https://github.com/xpdota/event-trigger/releases) and grab the latest release. There are two zip files - the big one (includes Java), and the smaller one (Java not included - you will be sent to the download page if you don't have an appropriate version installed already).
 
 2. Extract it somewhere.
