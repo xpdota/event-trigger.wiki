@@ -14,6 +14,7 @@ This is a step-by-step guide for setting yourself up for development from 100% s
 6. Click "Clone"
 7. If you see a warning in the bottom left, click it and install Git when asked, and then repeat the last few steps.
 8. Click "Trust Project" unless you don't trust me.
+9. In the file browser on the left, right click "pom.xml" and select "Add as Maven project"
 9. In the top right toolbar, there will be a dropdown with some pre-configured launch options. Try selecting "GuiLaunch" from the list, then click the play button next to it. 
 10. You should get a warning that "The SDK is not specified for modules" with a link to "Configure...". Click the link.
 11. In the "SDK" dropdown, select Add SDK > Download JDK... and choose Version 17, Vendor Azul Zulu Community.
