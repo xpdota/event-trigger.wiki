@@ -1,4 +1,4 @@
-Regex is a very powerful text handling too in general. However, when it comes to triggers, Regex is not and never was the right tool for the job.
+Regex is a very powerful text handling too in general. However, when it comes to FFXIV triggers specifically, Regex is not and never was the right tool for the job.
 
 Let's take a simple task. We want to make a trigger for when the boss of P4S part 2 starts casting Heart Stake on you (and only you).
 
@@ -45,7 +45,7 @@ Right! The [Cactbot log guide](https://github.com/quisquous/cactbot/blob/main/do
 
 Don't get me wrong - that's still a hell of a lot better than writing a regex manually. It also takes the very important additional step of not requiring the user to actually *know* the log line format at all!
 
-But...why not take it a step further? Cactbot has a [mapping of all line types and their fields](https://github.com/quisquous/cactbot/blob/main/resources/netlog_defs.ts). So why not just use a simple string split on the `|` character, map it up to fields, and then return a rich object with said fields? What value is regex *really* providing here?
+But...why not take it a step further? Cactbot has a [mapping of all line types and their fields](https://github.com/quisquous/cactbot/blob/main/resources/netlog_defs.ts). It uses regex as little more than an implementation detail. So why not just use a simple string split on the `|` character, map it up to fields, and then return a rich object with said fields? 
 
 Well, that's exactly what Triggevent does. It can do this for both triggers and overlays written in the codebase, as well as "Easy Triggers". The equivalent "Heart Stake" trigger looks like this, and even incorporates the NPC ID (which is stable, unlike the entity ID) to avoid any issues with fake/dummy actors:
 ![image](https://user-images.githubusercontent.com/14287379/160952126-18332cd1-4b50-4c5d-9f90-87e66c647055.png)
