@@ -28,8 +28,9 @@ regex, it's just what was initially used and stuck around.
 
 Regex also isn't entirely self-sufficient, as in, there are conditions that the regex alone can't implement. For example,
 filtering to just the current player (without hardcoding a specific name into the regex), or filtering based on player
-job. Thus, you *need* conditions outside of the regex as well, so the question becomes: if we have a condition system that
-can do everyone, why do we also need a condition system (regex) that strictly does less on top of it?
+job. Thus, you *need* conditions outside of the regex as well, so the question becomes: if we're going to need a
+full-blown, code-based condition system anyway, why do we also need a condition system (regex) that strictly does less 
+on top of it?
 
 Then, there's the bespoke ACT plugins, like the Jail plugin. These are, in my opinion, severely lacking in
 functionality, and suffer from re-use issues as well. For example, what if I want automarks, *and* a personal callout?
