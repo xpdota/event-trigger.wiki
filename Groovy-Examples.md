@@ -92,3 +92,15 @@ Don't forget to enable "Run on startup". This script will also filter out abilit
 You use it like any other function, e.g. `bossMech(event)` on its own, or use boolean logic to combine with other conditions:
 
 ![image](https://user-images.githubusercontent.com/14287379/209057818-09284d69-6b9f-4787-a714-740ef6e5f7cf.png)
+
+## Sending Data to OverlayPlugin WebSocket
+
+This can be useful while prototyping new OP functionality:
+
+```groovy
+// Send pre-formatted JSON (note backslashes must be double-escaped):
+actWsLogSource.client.send('{"call":"playSound","file":"C:\\\\Users\\\\Foo\\\\Documents\\\\sonar.wav"}')
+// Have Triggevent format the JSON for you, avoid the toothpicks:
+callStr = actWsLogSource.mapper.writeValueAsString([call: "say", text: "Foo Bar"])
+actWsLogSource.client.send(callStr)
+```
