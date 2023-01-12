@@ -85,11 +85,26 @@ globals.bossMech = event -> {
     || (event instanceof AbilityUsedEvent && isNpc(event.source) && event.name != 'attack')
     || (event instanceof CalloutEvent)
 }
+
+globals.noPlayerAbilities = event -> {
+	if ((event instanceof HasAbility || event instanceof HasStatusEffect) && event instanceof HasSourceEntity) {
+		if (!isNpc(event.source)) {
+			return false
+		}
+	}
+	if (event instanceof StatusEffectList && !isNpc(event.target)) {
+		return false;
+	}
+	if (event instanceof TickEvent) {
+		return false;
+	}
+	return true;	
+}
 ```
 
-Don't forget to enable "Run on startup". This script will also filter out abilities with the name 'attack' (i.e. autoattacks, generally uninteresting for trigger debugging). 
+Don't forget to enable "Run on startup". This defines two scriptlets: The first will display only castbars and ability uses from NPCs (it will also filter out abilities with the name 'attack' i.e. autoattacks, generally uninteresting for trigger debugging), and callouts. The second is more permissive - it will display everything that is *not* a player ability, buff, tick, etc.
 
-You use it like any other function, e.g. `bossMech(event)` on its own, or use boolean logic to combine with other conditions:
+You use it like any other function, e.g. `noPlayerAbilities(event)` on its own, or use boolean logic to combine with other conditions. Here is an example of the basic use case:
 
 ![image](https://user-images.githubusercontent.com/14287379/209057818-09284d69-6b9f-4787-a714-740ef6e5f7cf.png)
 
