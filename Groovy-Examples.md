@@ -13,7 +13,12 @@ I recommend making the script itself idempotent, so that it can be run as many t
 
 ## Scripted Triggers
 
-You can now make triggers entirely from within scripts:
+You can now make triggers from within a script.
+
+`groovyTriggers.add` registers the trigger. You must run the script at least one time, or it won't do anything. 
+Running the script again will overwrite the old handler, so as long you keep the `named` parameter the same,
+you can keep modifying your script and running it to apply the changes, without continually adding more and
+more event handlers. To make it persistent, check the "Run on Startup" box.
 
 Here is an example of a simple (non-sequential) trigger:
 
@@ -30,6 +35,8 @@ groovyTriggers.add {
 ```
 
 This will call out the name of the ability when you start casing Dosis III.
+
+Now, a sequential trigger:
 
 ```groovy
 groovyTriggers.add {
