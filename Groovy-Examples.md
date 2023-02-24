@@ -48,6 +48,80 @@ groovyTriggers.add {
 This will call out "foo" when you use Dyskrasia II, wait one second, then call out "bar".
 
 
+### Scripted Automarker
+
+Example for sniper cannon (P3 transition) in TOP:
+
+```groovy
+import gg.xp.xivsupport.events.triggers.marks.adv.*
+// Define priority
+prio = [Job.SCH, Job.DRK, Job.MNK, Job.DRG, Job.DNC, Job.SMN, Job.GNB, Job.SGE]
+
+def mark(player, sign) {
+	eventMaster.pushEvent(new SpecificAutoMarkRequest(player, sign))
+}
+
+// Define our function
+def sniperAM(dryRun = false) {
+	log.info "Sniper AM Start"
+	// Get party list
+	party = state.partyList
+	// Sort party list according to our priority
+	party.sort { member -> prio.indexOf(member.job) }
+
+	// Start with empty lists for each mechanic
+	sniper = []
+	hpSniper = []
+	nothing = []
+	// Categorize players according to their debuff
+	party.each { member -> 
+		if (statusEffectRepository.isStatusOnTarget(member, 0xD61)) {
+			sniper += member
+		}
+		else if (statusEffectRepository.isStatusOnTarget(member, 0xD62)) {
+			hpSniper += member
+		}
+		else {
+			nothing += member
+		}
+	}
+	log.info "Sniper: {}, HP: {}, Nothing: {}", sniper, hpSniper, nothing
+	// Trigger the AMs
+	if (!dryRun) {
+		sniper.each { player -> mark player, MarkerSign.ATTACK_NEXT }
+		mark hpSniper[0], MarkerSign.BIND1
+		mark hpSniper[1], MarkerSign.IGNORE1
+		mark nothing[0], MarkerSign.BIND2
+		mark nothing[1], MarkerSign.IGNORE2
+	}
+	log.info "Sniper AM Done"
+	// For testing, return the values
+	return ["Sniper": sniper.collect{it.name}, "High Power Sniper": hpSniper.collect{it.name}, "Nothing": nothing.collect{it.name}]
+}
+
+
+// The actual trigger
+groovyTriggers.add {
+	// Name should be unique
+	named "Sniper Cannon AM"
+	type BuffApplied
+	when { it.buffIdMatches(0xD61) }
+	sequence { e1, s -> 
+		s.waitMs(100)
+		sniperAM()
+	}
+}
+
+// Run the function once. This isn't strictly needed, but helps with performance, 
+// and also will be more likely to discover any problems in your function before
+// running it for real.
+// The dryRun parameter causes it to not actually do any marking. For testing
+// the script, you'd want to import a log, play it until the part where you'd expect
+// the AM to fire, and then you can run this as many times as needed.
+// This also returns the data, so you can inspect it in the Groovy tab.
+sniperAM(true)
+```
+
 ## Dump Abilities Used By A Player
 
 Dump all abilities in a certain pull and their timestamp relative to the pull start into CSV format. The pull must be finished, so if you are replaying, you will need to make sure you have replayed past the end of the pull.
