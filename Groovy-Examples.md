@@ -1,5 +1,53 @@
 # Groovy Console
 
+## Notes
+
+Before you begin, there are a few possible gotchas to be aware of.
+
+The "Scratch" script, as well as the "Example" script are NOT saved. If you wish to save their contents, you must "Save As".
+
+Putting text into a script does nothing on its own. You must run the script for it to have any effect. For things that are supposed
+to be persistent, run them and then check the "Run on startup" box.
+
+I recommend making the script itself idempotent, so that it can be run as many times as needed for debugging purposes.
+
+## Scripted Triggers (Coming Soon)
+
+You can now make triggers entirely from within scripts:
+
+Here is an example of a simple (non-sequential) trigger:
+
+```groovy
+groovyTriggers.add {
+	named "foo" 
+	type AbilityCastStart 
+	when { log.info "foo" ; it.abilityIdMatches(0x5EF8) } 
+	then { event, context -> 
+		context.accept(new TtsRequest(event.ability.name)) 
+		log.info "bar"
+	}
+}
+```
+
+This will call out the name of the ability when you start casing Dosis III.
+
+```groovy
+groovyTriggers.add {
+	named "bar"
+	type AbilityUsedEvent
+	when { it.abilityIdMatches(0x5EFB) }
+	sequence { e1, s -> 
+		s.accept(new TtsRequest("foo"))
+		s.waitMs(1_000)
+		s.accept(new TtsRequest("bar"))
+//		s.accept(new SpecificAutoMarkRequest(e1.source, MarkerSign.IGNORE1))
+	}
+}
+```
+
+This will call out "foo" when you use Dyskrasia II, wait one second, then call out "bar".
+
+
 ## Dump Abilities Used By A Player
 
 Dump all abilities in a certain pull and their timestamp relative to the pull start into CSV format. The pull must be finished, so if you are replaying, you will need to make sure you have replayed past the end of the pull.
