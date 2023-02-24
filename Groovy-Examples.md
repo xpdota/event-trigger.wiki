@@ -47,7 +47,6 @@ groovyTriggers.add {
 		s.accept(new TtsRequest("foo"))
 		s.waitMs(1_000)
 		s.accept(new TtsRequest("bar"))
-//		s.accept(new SpecificAutoMarkRequest(e1.source, MarkerSign.IGNORE1))
 	}
 }
 ```
