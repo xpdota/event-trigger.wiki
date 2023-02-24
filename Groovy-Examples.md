@@ -11,7 +11,7 @@ to be persistent, run them and then check the "Run on startup" box.
 
 I recommend making the script itself idempotent, so that it can be run as many times as needed for debugging purposes.
 
-## Scripted Triggers (Coming Soon)
+## Scripted Triggers
 
 You can now make triggers entirely from within scripts:
 
