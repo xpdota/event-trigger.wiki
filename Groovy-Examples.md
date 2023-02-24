@@ -26,7 +26,7 @@ Here is an example of a simple (non-sequential) trigger:
 groovyTriggers.add {
 	named "foo" 
 	type AbilityCastStart 
-	when { log.info "foo" ; it.abilityIdMatches(0x5EF8) } 
+	when { it.abilityIdMatches(0x5EF8) } 
 	then { event, context -> 
 		context.accept(new TtsRequest(event.ability.name)) 
 		log.info "bar"
