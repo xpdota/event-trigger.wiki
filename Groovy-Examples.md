@@ -22,6 +22,15 @@ To put it all together, the expression `pullTracker.currentPull.combatDuration.t
 the Pull object, and finally the [toSeconds()](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html#toSeconds())
 method on the Duration object.
 
+### Closure Delegates
+
+Closures in Groovy in some cases are used as Java functional interfaces. e.g. if a Java method expects a `Function<String, String>`, then a closure which takes a string argument such as `{ it.toUpperCase() }` or `{ myStr -> myStr.toLowerCase() }` will be automatically converted to the appropriate Java type. 
+
+However, closures can also have custom delegates, which allow for domain-specific language to be defined for that closure. Here are a few examples:
+- `groovyTriggers.add(...)` uses [GroovyTriggers.builder](https://xpdota.github.io/event-trigger/master/javadoc/gg/xp/xivsupport/groovy/GroovyTriggers.Builder.html) as its delegate (see below for examples)
+- `displayControl.table(...)` uses [DisplayControl.TableDSL](https://xpdota.github.io/event-trigger/master/javadoc/gg/xp/xivsupport/gui/groovy/DisplayControl.TableDSL.html) as its delegate.
+- `amHelper.mark(...)` uses [AmHelper.Builder](https://xpdota.github.io/event-trigger/master/javadoc/gg/xp/xivsupport/groovy/AmHelper.Builder.html) as its delegate.
+
 ## Scripted Triggers
 
 You can now make triggers from within a script.
